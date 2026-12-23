@@ -66,7 +66,7 @@ SmartHog is not in the browser stores yet. Download the zip from the
 3. Click **Load unpacked** and select the folder that contains `manifest.json`.
 4. Pin **SmartHog** from the Extensions menu for quick access.
 
-Requires Chrome 116 or newer.
+Requires Chrome 121 or newer.
 
 Other Chromium browsers such as Edge and Brave have the same steps on their own extensions page.
 

@@ -1,6 +1,6 @@
 {
   "name": "smarthog-extension",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "private": true,
   "description": "Chrome and Firefox extension that finds one-time codes and verification links in MailHog and Mailpit emails.",
   "license": "MIT",

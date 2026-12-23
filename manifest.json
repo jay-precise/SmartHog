@@ -2,16 +2,17 @@
   "manifest_version": 3,
   "name": "SmartHog - OTP codes from MailHog",
   "short_name": "SmartHog",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "author": "Jay Gajjar",
-  "minimum_chrome_version": "116",
+  "minimum_chrome_version": "121",
   "browser_specific_settings": {
     "gecko": {
       "id": "mailhog-otp-inbox@local",
       "strict_min_version": "128.0",
       "data_collection_permissions": {
         "required": [
-          "none"
+          "authenticationInfo",
+          "personallyIdentifyingInfo"
         ]
       }
     }
