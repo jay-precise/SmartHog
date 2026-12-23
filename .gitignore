@@ -1,0 +1,14 @@
+node_modules/
+dist/
+web-ext-artifacts/
+*.zip
+*.xpi
+*.crx
+*.pem
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

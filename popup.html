@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartHog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <div id="listView" class="list-view">
+      <header class="topbar">
+        <div class="server">
+          <h1 id="serverName" class="server-name">MailHog</h1>
+          <select id="serverSwitch" class="server-switch" aria-label="Mail server" title="Switch mail server" hidden></select>
+          <div class="server-meta">
+            <span id="serverHost">-</span>
+            <span id="connectionStatus" class="connection-status is-checking" role="status"><span id="connectionText">Connecting</span></span>
+            <span id="lastUpdated"></span>
+          </div>
+        </div>
+        <button id="openInboxButton" class="icon-button" type="button" title="Open inbox" aria-label="Open inbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+        </button>
+        <button id="refreshButton" class="icon-button" type="button" title="Refresh emails" aria-label="Refresh emails">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>
+        </button>
+        <button id="settingsButton" class="icon-button" type="button" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
+        </button>
+      </header>
+
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search address, subject or code" aria-label="Search emails" autocomplete="off" spellcheck="false">
+        <button id="clearSearchButton" class="clear-search" type="button" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </label>
+
+      <div class="filters-row">
+        <div class="tabs" role="tablist" aria-label="Filter emails">
+          <button class="tab is-active" id="allFilter" type="button" role="tab" aria-selected="true">All <span id="allCount">0</span></button>
+          <button class="tab" id="otpFilter" type="button" role="tab" aria-selected="false">Codes and links <span id="otpCount">0</span></button>
+        </div>
+        <label id="mineControl" class="switch" title="Show only emails sent to the addresses in Settings">
+          <input id="mineToggle" type="checkbox"><span>Mine</span>
+        </label>
+        <label class="switch" title="Refresh every 5 seconds while this popup is open">
+          <input id="autoRefreshToggle" type="checkbox" checked><span>Auto</span>
+        </label>
+      </div>
+
+      <div id="listMeta" class="list-meta" hidden>
+        <span id="resultSummary"></span>
+        <button id="deleteMineButton" type="button" class="text-button danger-text" hidden>Delete my emails</button>
+      </div>
+
+      <div id="confirmBar" class="confirm-bar" role="alertdialog" aria-labelledby="confirmText" hidden>
+        <span id="confirmText"></span>
+        <span class="confirm-buttons">
+          <button id="confirmCancelButton" type="button" class="button">Cancel</button>
+          <button id="confirmOkButton" type="button" class="button button-danger">Delete</button>
+        </span>
+      </div>
+
+      <section id="messageList" class="message-list" aria-label="Emails" aria-live="polite" aria-busy="true"></section>
+    </div>
+
+    <section id="detailView" class="detail-view" aria-label="Email" hidden>
+      <div class="detail-bar">
+        <button id="backButton" type="button" class="back-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><span>Back</span>
+        </button>
+        <div id="detailTabs" class="tabs" role="tablist" aria-label="Email format">
+          <button id="htmlTab" class="tab is-active" type="button" role="tab" aria-selected="true">HTML</button>
+          <button id="textTab" class="tab" type="button" role="tab" aria-selected="false">Text</button>
+        </div>
+        <div class="detail-actions">
+          <button id="detailDeleteButton" type="button" class="delete-email-button icon-button" disabled><span></span></button>
+          <button id="detailOpenButton" type="button" class="button">Open in MailHog</button>
+        </div>
+      </div>
+      <div id="detailScroll" class="detail-scroll">
+        <div class="detail-head">
+          <h2 id="detailSubject" class="detail-subject"></h2>
+          <dl class="detail-meta">
+            <dt>To</dt><dd id="detailTo"></dd>
+            <dt>From</dt><dd id="detailFrom"></dd>
+            <dt>Sent</dt><dd id="detailDate"></dd>
+          </dl>
+          <div id="detailDetected"></div>
+        </div>
+        <iframe id="detailFrame" class="detail-frame" sandbox="allow-popups allow-popups-to-escape-sandbox" title="Email content"></iframe>
+        <pre id="detailText" class="detail-text" hidden></pre>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="js/popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+name: Code or link not detected
+description: SmartHog missed a code or link, or picked the wrong one
+labels: [detection]
+body:
+  - type: textarea
+    id: email
+    attributes:
+      label: Email subject and text
+      description: Paste the part around the code or link. Replace private details, but keep the wording and the code's format.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What should be detected?
+      placeholder: "482 915"
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: What was detected?
+      placeholder: Nothing, or the order number
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SmartHog version
+      placeholder: 1.7.1
+    validations:
+      required: true

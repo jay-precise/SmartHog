@@ -1,0 +1,89 @@
+{
+  "manifest_version": 3,
+  "name": "SmartHog - OTP codes from MailHog",
+  "short_name": "SmartHog",
+  "version": "1.7.1",
+  "author": "Jay Gajjar",
+  "minimum_chrome_version": "116",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mailhog-otp-inbox@local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "description": "View MailHog or Mailpit emails, copy or fill detected OTP codes, open verification links and get notified about new codes.",
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "scripting",
+    "activeTab",
+    "alarms",
+    "notifications",
+    "offscreen",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "SmartHog",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "background": {
+    "service_worker": "js/background.js",
+    "scripts": [
+      "js/background.js"
+    ],
+    "type": "module"
+  },
+  "commands": {
+    "copy-latest-otp": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Copy the latest OTP code"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:8025/*",
+        "http://127.0.0.1:8025/*"
+      ],
+      "js": [
+        "js/mailhog-opener.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}

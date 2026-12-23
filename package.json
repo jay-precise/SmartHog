@@ -1,0 +1,22 @@
+{
+  "name": "smarthog-extension",
+  "version": "1.7.1",
+  "private": true,
+  "description": "Chrome and Firefox extension that finds one-time codes and verification links in MailHog and Mailpit emails.",
+  "license": "MIT",
+  "author": "Jay Gajjar",
+  "homepage": "https://github.com/jay-precise/SmartHog#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jay-precise/SmartHog.git"
+  },
+  "bugs": "https://github.com/jay-precise/SmartHog/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.js"
+  }
+}

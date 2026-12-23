@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check that the tag, manifest and package versions match
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          test "$tag" = "$(jq -r .version manifest.json)"
+          test "$tag" = "$(jq -r .version package.json)"
+      - run: npm test
+      - run: npm run check
+      - name: Build the zip
+        run: |
+          zip -r "SmartHog-$GITHUB_REF_NAME.zip" manifest.json *.html *.css js icons LICENSE
+          sha256sum "SmartHog-$GITHUB_REF_NAME.zip" > "SmartHog-$GITHUB_REF_NAME.zip.sha256"
+      - name: Take the notes for this version from the changelog
+        run: |
+          awk -v v="[${GITHUB_REF_NAME#v}]" '/^## /{on=index($0,v)>0;next} /^\[[^]]*\]: /{next} on' CHANGELOG.md > notes.md
+          test -s notes.md
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" SmartHog-*.zip SmartHog-*.sha256 --verify-tag --title "SmartHog $GITHUB_REF_NAME" --notes-file notes.md

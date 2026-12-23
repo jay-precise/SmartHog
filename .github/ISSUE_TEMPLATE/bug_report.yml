@@ -1,0 +1,49 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove passwords, real codes and private addresses before you post.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected instead, and any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the popup
+        2. Click ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SmartHog version
+      placeholder: 1.7.1
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 140, Firefox 142
+    validations:
+      required: true
+  - type: dropdown
+    id: server
+    attributes:
+      label: Mail server
+      options: [MailHog, Mailpit, Not sure]
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: How the server runs
+      placeholder: Local, Docker, or shared server over https with a login

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartHog settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <h1>SmartHog settings</h1>
+
+    <form id="settingsForm" novalidate>
+      <section class="group">
+        <div class="group-intro">
+          <h2>Mail servers</h2>
+          <p>With more than one server, switch between them at the top of the popup.</p>
+        </div>
+        <div class="group-fields">
+          <div class="field">
+            <label for="serverSelect">Server to edit</label>
+            <div class="server-picker">
+              <select id="serverSelect"></select>
+              <button id="addServerButton" type="button" class="button">Add server</button>
+              <button id="removeServerButton" type="button" class="button button-danger">Remove</button>
+            </div>
+          </div>
+          <div class="field-row server-fields">
+            <div class="field">
+              <label for="serverName">Name</label>
+              <input id="serverName" type="text" placeholder="Local MailHog" autocomplete="off" spellcheck="false" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="serverType">Server type</label>
+              <select id="serverType">
+                <option value="auto">Detect automatically</option>
+                <option value="mailhog">MailHog</option>
+                <option value="mailpit">Mailpit</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="baseUrl">Server URL</label>
+            <input id="baseUrl" class="mono" type="url" placeholder="http://localhost:8025" autocomplete="off" spellcheck="false" aria-describedby="baseUrlHint">
+            <div class="hint" id="baseUrlHint">The address you open to see the inbox, for example <code>http://localhost:8025</code> or <code>https://mail.dev.example.test</code>.</div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="authUser">Username <span class="optional">(optional)</span></label>
+              <input id="authUser" type="text" autocomplete="off" spellcheck="false" aria-describedby="authHint">
+            </div>
+            <div class="field">
+              <label for="authPass">Password <span class="optional">(optional)</span></label>
+              <input id="authPass" type="password" autocomplete="new-password" aria-describedby="authHint">
+            </div>
+          </div>
+          <div class="hint" id="authHint">Only needed when the server asks for a login. Stored only in this browser.</div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-intro">
+          <h2>Popup list</h2>
+          <p>Which emails the popup shows.</p>
+        </div>
+        <div class="group-fields">
+          <div class="field">
+            <label for="myAddresses">My email addresses</label>
+            <textarea id="myAddresses" class="mono" rows="3" placeholder="me@example.test&#10;@my-team.test" spellcheck="false" aria-describedby="myAddressesHint"></textarea>
+            <div class="hint" id="myAddressesHint">One per line. Use a full address, or a domain starting with <code>@</code>. The <strong>Mine</strong> switch in the popup then shows only emails sent to these.</div>
+          </div>
+          <div class="field field-short">
+            <label for="pageSize">Emails to load</label>
+            <select id="pageSize">
+              <option value="25">Latest 25</option>
+              <option value="50">Latest 50</option>
+              <option value="100">Latest 100</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-intro">
+          <h2>New codes</h2>
+          <p>What happens while the popup is closed.</p>
+        </div>
+        <div class="group-fields">
+          <div class="check-field">
+            <input id="backgroundCheck" type="checkbox" aria-describedby="backgroundHint">
+            <div>
+              <label for="backgroundCheck">Count new codes on the toolbar icon</label>
+              <div class="hint" id="backgroundHint">New emails show up within seconds. Uses your email addresses above when they are set.</div>
+            </div>
+          </div>
+          <div class="check-field">
+            <input id="notifyNewCodes" type="checkbox" aria-describedby="notifyHint">
+            <div>
+              <label for="notifyNewCodes">Show a notification for each new code or link</label>
+              <div class="hint" id="notifyHint">The notification has a Copy code button.</div>
+            </div>
+          </div>
+          <div class="shortcut"><kbd id="shortcutKeys">Alt+Shift+O</kbd> <span>copies the latest code.</span> <button id="shortcutButton" type="button" class="link-button">Change shortcut</button></div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <button id="testButton" type="button" class="button">Test connection</button>
+        <button id="saveButton" type="submit" class="button button-primary">Save</button>
+      </div>
+    </form>
+
+    <section class="group">
+      <div class="group-intro">
+        <h2>Clear inbox</h2>
+        <p>Deletes every email on the saved server selected above.</p>
+      </div>
+      <div class="group-fields">
+        <p class="warning">On a shared server this deletes everyone's emails too.</p>
+        <div class="danger-row">
+          <button id="clearButton" type="button" class="button button-danger">Delete all emails</button>
+          <button id="clearCancelButton" type="button" class="button" hidden>Cancel</button>
+        </div>
+        <div id="clearStatus" class="status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="credits">Made by <a href="https://www.linkedin.com/in/jaygajjar-dev" target="_blank" rel="noopener noreferrer" title="Open LinkedIn profile">Jay Gajjar</a></footer>
+  </main>
+  <script type="module" src="js/options.js"></script>
+</body>
+</html>
