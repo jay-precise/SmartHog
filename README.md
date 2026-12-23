@@ -199,7 +199,9 @@ npm run check
 
 ## Support SmartHog
 
-If SmartHog saves you time, a star helps other people find it.
+If SmartHog saves you time, a star helps other people find it. You can also buy me a coffee:
+
+<a href="https://buymeacoffee.com/jaygajjar.dev"><img src="https://img.shields.io/badge/Buy_me_a_coffee-FFDF4F?style=for-the-badge&logo=buymeacoffee&logoColor=17191c" alt="Buy me a coffee" height="36"></a>
 
 <a href="https://www.star-history.com/#jay-precise/SmartHog&Date"><img src="https://api.star-history.com/svg?repos=jay-precise/SmartHog&type=Date" alt="Star history chart" width="600"></a>
 
